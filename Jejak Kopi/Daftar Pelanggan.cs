@@ -1,56 +1,38 @@
-﻿using Jejak_Kopi.Database;
-using Npgsql;
+﻿using Jejak_Kopi.Controllers;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Daftar_Pelanggan : Form
     {
-        private string inuser;
-        private FormUtamaAdmin _induk;
+        private readonly FormUtamaAdmin? _induk;
+        private readonly PelangganController _pelangganController;
 
         public Daftar_Pelanggan()
         {
             InitializeComponent();
+            _pelangganController = new PelangganController();
             LoadData();
-            //inuser = adminName;         // <- set the field so it exists for button handlers
-            //label2.Text = adminName;
-            //label4.Text = adminName;
         }
 
         public Daftar_Pelanggan(string adminName, FormUtamaAdmin induk) : this()
         {
-            inuser = adminName;         // <- set the field so it exists for button handlers
             label2.Text = adminName;
             label4.Text = adminName;
             _induk = induk;
-
         }
 
         private void LoadData()
         {
-            string query = "SELECT * FROM daftar_pelanggan";
-
-            DataTable dt = new(); // simplified 'new' expression
-
-            using var conn = new Jejak_Kopi.Database.DatabaseHelper().GetConnection(); // 'using var' is shorter
-            conn.Open();
-            using (NpgsqlDataAdapter da = new NpgsqlDataAdapter(query, conn))
-            {
-                da.Fill(dt);
-            }
+            DataTable dt = _pelangganController.GetDaftarPelanggan();
 
             data_pelanggan.DataSource = null;
             data_pelanggan.AutoGenerateColumns = false;
             data_pelanggan.Columns.Clear();
 
-            DataGridViewTextBoxColumn colId = new(); // simplified 'new' expressions
+            DataGridViewTextBoxColumn colId = new();
             colId.DataPropertyName = "id_pengguna";
             colId.HeaderText = "ID";
             colId.Width = 50;
@@ -93,25 +75,17 @@ namespace Jejak_Kopi
 
         private void Dashboard_btn_Click(object sender, EventArgs e)
         {
-            //Form3 mainDashboard = new Form3(inuser, _induk);
-            //mainDashboard.Show();
-            //this.Hide();
-            _induk.BukaPanel(_induk.FormAdmin);
-        }
-
-        private void data_pelanggan_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
+            _induk?.BukaPanel(_induk.FormAdmin);
         }
 
         private void Data_btn_Click(object sender, EventArgs e)
         {
-            _induk.BukaPanel(_induk.FormDataBiji);
+            _induk?.BukaPanel(_induk.FormDataBiji);
         }
 
         private void Pesanan_btn_Click(object sender, EventArgs e)
         {
-            _induk.BukaPanel(_induk.FormPesanan);
+            _induk?.BukaPanel(_induk.FormPesanan);
         }
 
         private void Logout_btn_Click(object sender, EventArgs e)
@@ -121,7 +95,7 @@ namespace Jejak_Kopi
 
         private void Laporan_btn_Click(object sender, EventArgs e)
         {
-            _induk.BukaPanel(_induk.FormLaporan);
+            _induk?.BukaPanel(_induk.FormLaporan);
         }
     }
 }

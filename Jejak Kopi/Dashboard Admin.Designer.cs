@@ -48,9 +48,9 @@
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
-            // 
+            //
             // panel1
-            // 
+            //
             panel1.BackColor = Color.FromArgb(64, 0, 0);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(pictureBox1);
@@ -65,9 +65,9 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(219, 338);
             panel1.TabIndex = 0;
-            // 
+            //
             // label4
-            // 
+            //
             label4.AutoSize = true;
             label4.Font = new Font("Times New Roman", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label4.ForeColor = SystemColors.ButtonHighlight;
@@ -76,9 +76,9 @@
             label4.Size = new Size(111, 21);
             label4.TabIndex = 2;
             label4.Text = "Lorem Ipsum";
-            // 
+            //
             // pictureBox1
-            // 
+            //
             pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
             pictureBox1.BackgroundImageLayout = ImageLayout.Zoom;
             pictureBox1.Location = new Point(0, 10);
@@ -87,9 +87,9 @@
             pictureBox1.Size = new Size(78, 40);
             pictureBox1.TabIndex = 2;
             pictureBox1.TabStop = false;
-            // 
+            //
             // Logout_btn
-            // 
+            //
             Logout_btn.BackColor = Color.Peru;
             Logout_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Logout_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -102,9 +102,9 @@
             Logout_btn.Text = "Logout";
             Logout_btn.UseVisualStyleBackColor = false;
             Logout_btn.Click += Logout_btn_Click1;
-            // 
+            //
             // Laporan_btn
-            // 
+            //
             Laporan_btn.BackColor = Color.Peru;
             Laporan_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Laporan_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -117,9 +117,9 @@
             Laporan_btn.Text = "Laporan";
             Laporan_btn.UseVisualStyleBackColor = false;
             Laporan_btn.Click += Laporan_btn_Click;
-            // 
+            //
             // Pesanan_btn
-            // 
+            //
             Pesanan_btn.BackColor = Color.Peru;
             Pesanan_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Pesanan_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -132,9 +132,9 @@
             Pesanan_btn.Text = "Pesanan";
             Pesanan_btn.UseVisualStyleBackColor = false;
             Pesanan_btn.Click += Pesanan_btn_Click;
-            // 
+            //
             // Daftar_pelanggan_btn
-            // 
+            //
             Daftar_pelanggan_btn.BackColor = Color.Peru;
             Daftar_pelanggan_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Daftar_pelanggan_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -147,9 +147,9 @@
             Daftar_pelanggan_btn.Text = "Daftar Pelanggan";
             Daftar_pelanggan_btn.UseVisualStyleBackColor = false;
             Daftar_pelanggan_btn.Click += button1_Click;
-            // 
+            //
             // Data_btn
-            // 
+            //
             Data_btn.BackColor = Color.Peru;
             Data_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Data_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -162,9 +162,9 @@
             Data_btn.Text = "Data Biji Kopi";
             Data_btn.UseVisualStyleBackColor = false;
             Data_btn.Click += Data_btn_Click;
-            // 
+            //
             // Dashboard_btn
-            // 
+            //
             Dashboard_btn.BackColor = Color.Peru;
             Dashboard_btn.BackgroundImageLayout = ImageLayout.Stretch;
             Dashboard_btn.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -176,9 +176,9 @@
             Dashboard_btn.TabIndex = 9;
             Dashboard_btn.Text = "Dashboard";
             Dashboard_btn.UseVisualStyleBackColor = false;
-            // 
+            //
             // panel2
-            // 
+            //
             panel2.BackColor = Color.Linen;
             panel2.Controls.Add(dataGridView1);
             panel2.Controls.Add(label3);
@@ -187,9 +187,9 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(481, 280);
             panel2.TabIndex = 1;
-            // 
+            //
             // dataGridView1
-            // 
+            //
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(18, 81);
             dataGridView1.Margin = new Padding(3, 2, 3, 2);
@@ -197,10 +197,10 @@
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(452, 188);
             dataGridView1.TabIndex = 3;
-            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
-            // 
+
+            //
             // label3
-            // 
+            //
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.Location = new Point(143, 27);
@@ -208,9 +208,9 @@
             label3.Size = new Size(196, 27);
             label3.TabIndex = 2;
             label3.Text = "Statistik Penjualan:";
-            // 
+            //
             // label1
-            // 
+            //
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(293, 13);
@@ -218,10 +218,10 @@
             label1.Size = new Size(163, 27);
             label1.TabIndex = 0;
             label1.Text = "Selamat Datang";
-            label1.Click += label1_Click_1;
-            // 
+
+            //
             // label2
-            // 
+            //
             label2.AutoSize = true;
             label2.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.Location = new Point(475, 13);
@@ -229,9 +229,9 @@
             label2.Size = new Size(141, 27);
             label2.TabIndex = 1;
             label2.Text = "Lorem Ipsum";
-            // 
+            //
             // Form3
-            // 
+            //
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
@@ -246,7 +246,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "Form3";
             Text = "Halaman Utama";
-            Load += Form3_Load;
+
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

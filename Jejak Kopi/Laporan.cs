@@ -1,46 +1,35 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Laporan : Form
     {
-        private FormUtamaAdmin _induk;
-        private readonly DatabaseHelper dbHelper;
-        public string adminName;
+        private readonly FormUtamaAdmin _induk;
+        private readonly LaporanController _laporanController;
+
         public Laporan(string adminName, FormUtamaAdmin induk)
         {
             InitializeComponent();
-            dbHelper = new DatabaseHelper();
-
             label2.Text = adminName;
             label4.Text = adminName;
-
-            dbHelper = new DatabaseHelper();
-            TampilkanLaporan();
-            this.adminName = adminName;
             _induk = induk;
+            _laporanController = new LaporanController();
+            TampilkanLaporan();
         }
 
         public void TampilkanLaporan()
         {
             try
             {
-                // 1. Ambil data dari fungsi helper yang membaca VIEW
-                DataTable dt = dbHelper.GetLaporanPesananSelesai();
+                DataTable dt = _laporanController.GetLaporanPesananSelesai();
 
-                // 2. Bersihkan datagridview sebelum diisi data baru
                 data_kopi.DataSource = null;
                 data_kopi.Columns.Clear();
                 data_kopi.AutoGenerateColumns = false;
 
-                // 3. Desain Kolom Grid secara manual agar rapi sesuai struktur VIEW
                 DataGridViewTextBoxColumn colId = new DataGridViewTextBoxColumn();
                 colId.DataPropertyName = "id_pesanan";
                 colId.HeaderText = "ID Pesanan";
@@ -70,13 +59,10 @@ namespace Jejak_Kopi
                 colTotal.DataPropertyName = "total_bayar";
                 colTotal.HeaderText = "Total Pembayaran";
                 colTotal.Width = 130;
-                colTotal.DefaultCellStyle.Format = "N0"; // Format ribuan tanpa desimal
+                colTotal.DefaultCellStyle.Format = "N0";
                 data_kopi.Columns.Add(colTotal);
 
-                // 4. Ikat DataTable ke DataGridView
                 data_kopi.DataSource = dt;
-
-                // Buat agar data hanya bisa dibaca (Read Only)
                 data_kopi.ReadOnly = true;
                 data_kopi.AllowUserToAddRows = false;
             }
@@ -84,11 +70,6 @@ namespace Jejak_Kopi
             {
                 MessageBox.Show("Gagal menampilkan data ke grid: " + ex.Message, "Sistem Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void data_kopi_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
 
         private void Dashboard_btn_Click(object sender, EventArgs e)

@@ -1,35 +1,35 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Tambah_Kopi : Form
     {
-        private DatabaseHelper db = new DatabaseHelper();
-        private int idKatalog;
+        private readonly KopiController _kopiController;
+
         public Tambah_Kopi()
         {
             InitializeComponent();
+            _kopiController = new KopiController();
         }
 
         private void tambah_btn_Click(object sender, EventArgs e)
         {
-            bool result = db.TambahKopi(
-                    nama_kopi.Text,
-                    decimal.Parse(stok.Text),
-                    int.Parse(harga.Text),
-                    kategori.Text);
+            SimpanKopi();
+        }
 
-            if (result)
-            {
-                MessageBox.Show("Data berhasil ditambahkan");
-            }
+        private void SimpanKopi()
+        {
+            KopiRequest request = new KopiRequest(nama_kopi.Text, stok.Text, harga.Text, kategori.Text);
+            KopiOperationResult result = _kopiController.TambahKopi(request);
+
+            MessageBoxIcon icon = result.Success ? MessageBoxIcon.Information : MessageBoxIcon.Warning;
+            MessageBox.Show(result.Message, "Data Kopi", MessageBoxButtons.OK, icon);
+
+            if (result.Success)
+                Close();
         }
     }
 }

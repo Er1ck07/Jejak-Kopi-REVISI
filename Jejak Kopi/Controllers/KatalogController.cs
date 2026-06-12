@@ -29,7 +29,7 @@ namespace Jejak_Kopi.Controllers
         /// </summary>
         public TambahKeranjangResult TambahKeKeranjang(string username, TambahKeranjangRequest request)
         {
-            string validationError = request.Validate(out int kuantitas);
+            string? validationError = request.Validate(out int kuantitas);
             if (validationError != null)
                 return TambahKeranjangResult.Fail(validationError);
 

@@ -28,7 +28,7 @@ namespace Jejak_Kopi.Controllers
             if (request == null)
                 return LoginResult.Fail("Data login tidak valid.");
 
-            string validationError = request.Validate();
+            string? validationError = request.Validate();
             if (validationError != null)
                 return LoginResult.Fail(validationError);
 
@@ -52,19 +52,19 @@ namespace Jejak_Kopi.Controllers
 
             var (field, message) = request.Validate();
             if (field != null)
-                return RegisterResult.Fail(field, message);
+                return RegisterResult.Fail(field, message ?? "Data registrasi tidak valid.");
 
             if (_db.IsUsernameExists(request.Username))
                 return RegisterResult.Fail("Username", "Username sudah terdaftar! Silakan gunakan username lain.");
 
             User newUser = new User
             {
-                is_admin   = false,
-                nama       = request.Nama,
-                username   = request.Username,
-                password   = request.Password,
+                is_admin = false,
+                nama = request.Nama,
+                username = request.Username,
+                password = request.Password,
                 no_telepon = request.NoTelepon,
-                email      = request.Email
+                email = request.Email
             };
 
             try
@@ -73,7 +73,7 @@ namespace Jejak_Kopi.Controllers
 
                 if (!success)
                 {
-                    string focusField = null;
+                    string? focusField = null;
                     if (dbMessage.Contains("Username")) focusField = "Username";
                     else if (dbMessage.Contains("Email")) focusField = "Email";
                     else if (dbMessage.Contains("Phone")) focusField = "NoTelepon";
@@ -97,10 +97,10 @@ namespace Jejak_Kopi.Controllers
     public class LoginResult
     {
         public bool Success { get; }
-        public string ErrorMessage { get; }
-        public UserBase User { get; }
+        public string? ErrorMessage { get; }
+        public UserBase? User { get; }
 
-        private LoginResult(bool success, string errorMessage, UserBase user)
+        private LoginResult(bool success, string? errorMessage, UserBase? user)
         {
             Success = success;
             ErrorMessage = errorMessage;
@@ -119,9 +119,9 @@ namespace Jejak_Kopi.Controllers
     {
         public bool Success { get; }
         public string Message { get; }
-        public string FocusField { get; }
+        public string? FocusField { get; }
 
-        private RegisterResult(bool success, string message, string focusField)
+        private RegisterResult(bool success, string message, string? focusField)
         {
             Success = success;
             Message = message;
@@ -129,7 +129,7 @@ namespace Jejak_Kopi.Controllers
         }
 
         public static RegisterResult Ok(string message) => new RegisterResult(true, message, null);
-        public static RegisterResult Fail(string focusField, string message) =>
+        public static RegisterResult Fail(string? focusField, string message) =>
             new RegisterResult(false, message, focusField);
     }
 }

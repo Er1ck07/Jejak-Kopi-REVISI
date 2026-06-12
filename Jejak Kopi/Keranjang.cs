@@ -1,4 +1,5 @@
 using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -6,11 +7,6 @@ using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
-    // =========================================================
-    //  VIEW LAYER (MVC)
-    //  Keranjang HANYA menangani tampilan dan event UI.
-    //  Semua logika diproses oleh KeranjangController.
-    // =========================================================
     public partial class Keranjang : Form
     {
         public string usrn;
@@ -27,10 +23,6 @@ namespace Jejak_Kopi
             LoadKeranjang();
         }
 
-        /// <summary>
-        /// Memuat isi keranjang ke dalam grid. Murni urusan tampilan —
-        /// data sudah disiapkan oleh KeranjangController.
-        /// </summary>
         public void LoadKeranjang()
         {
             try
@@ -106,19 +98,13 @@ namespace Jejak_Kopi
 
         private void button1_Click(object sender, EventArgs e)
         {
-            dataGridView1.EndEdit(); // Hentikan edit grid agar status check terbaru tersimpan
+            BukaCheckout();
+        }
 
-            List<int> itemTerpilih = new List<int>();
-            foreach (DataGridViewRow row in dataGridView1.Rows)
-            {
-                if (row.Cells["pilih_item"].Value != null && (bool)row.Cells["pilih_item"].Value == true)
-                {
-                    int idKrz = Convert.ToInt32(row.Cells["id_keranjang"].Value);
-                    itemTerpilih.Add(idKrz);
-                }
-            }
-
-            CheckoutPrepResult result = _keranjangController.SiapkanCheckout(usrn, itemTerpilih);
+        private void BukaCheckout()
+        {
+            dataGridView1.EndEdit();
+            CheckoutPrepResult result = _keranjangController.SiapkanCheckout(usrn, BuatKeranjangSelectionRequest());
 
             if (!result.Success)
             {
@@ -126,8 +112,23 @@ namespace Jejak_Kopi
                 return;
             }
 
-            Checkout checkoutForm = new Checkout(result.IdPengguna, result.ItemTerpilih, this);
-            checkoutForm.ShowDialog();
+            using (Checkout checkoutForm = new Checkout(result.IdPengguna, result.ItemTerpilih, this))
+            {
+                checkoutForm.ShowDialog();
+            }
+        }
+
+        private KeranjangSelectionRequest BuatKeranjangSelectionRequest()
+        {
+            List<object?> itemTerpilih = new List<object?>();
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (row.Cells["pilih_item"].Value is bool dipilih && dipilih)
+                    itemTerpilih.Add(row.Cells["id_keranjang"].Value);
+            }
+
+            return new KeranjangSelectionRequest(itemTerpilih);
         }
 
         private void Katalog_btn_Click(object sender, EventArgs e)

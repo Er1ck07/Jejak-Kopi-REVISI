@@ -29,16 +29,17 @@ namespace Jejak_Kopi.Controllers
         /// Memvalidasi pilihan item keranjang dan menyiapkan data
         /// yang diperlukan untuk membuka form Checkout.
         /// </summary>
-        public CheckoutPrepResult SiapkanCheckout(string username, List<int> idKeranjangTerpilih)
+        public CheckoutPrepResult SiapkanCheckout(string username, KeranjangSelectionRequest request)
         {
-            if (idKeranjangTerpilih == null || idKeranjangTerpilih.Count == 0)
-                return CheckoutPrepResult.Fail("Silakan centang item di keranjang yang ingin Anda checkout terlebih dahulu!");
+            string? validationError = request.Validate();
+            if (validationError != null)
+                return CheckoutPrepResult.Fail(validationError);
 
             User userAktif = _db.GetUserByUsername(username);
             if (userAktif == null)
                 return CheckoutPrepResult.Fail("Sesi pengguna tidak valid.");
 
-            return CheckoutPrepResult.Ok(userAktif.id, idKeranjangTerpilih);
+            return CheckoutPrepResult.Ok(userAktif.id, new List<int>(request.ItemTerpilih));
         }
     }
 
@@ -48,11 +49,11 @@ namespace Jejak_Kopi.Controllers
     public class CheckoutPrepResult
     {
         public bool Success { get; }
-        public string Message { get; }
+        public string? Message { get; }
         public int IdPengguna { get; }
         public List<int> ItemTerpilih { get; }
 
-        private CheckoutPrepResult(bool success, string message, int idPengguna, List<int> itemTerpilih)
+        private CheckoutPrepResult(bool success, string? message, int idPengguna, List<int> itemTerpilih)
         {
             Success = success;
             Message = message;
@@ -64,6 +65,6 @@ namespace Jejak_Kopi.Controllers
             new CheckoutPrepResult(true, null, idPengguna, itemTerpilih);
 
         public static CheckoutPrepResult Fail(string message) =>
-            new CheckoutPrepResult(false, message, 0, null);
+            new CheckoutPrepResult(false, message, 0, new List<int>());
     }
 }

@@ -1,15 +1,11 @@
 using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
-    // =========================================================
-    //  VIEW LAYER (MVC)
-    //  Checkout HANYA menangani tampilan dan event UI.
-    //  Semua logika diproses oleh CheckoutController.
-    // =========================================================
     public partial class Checkout : Form
     {
         private readonly int _idPengguna;
@@ -27,10 +23,6 @@ namespace Jejak_Kopi
             MuatMetodePembayaran();
         }
 
-        /// <summary>
-        /// Mengisi ComboBox metode pembayaran. Murni urusan tampilan —
-        /// data sudah disiapkan oleh CheckoutController.
-        /// </summary>
         private void MuatMetodePembayaran()
         {
             try
@@ -48,7 +40,12 @@ namespace Jejak_Kopi
 
         private void Register2_Click(object sender, EventArgs e)
         {
-            var request = new CheckoutRequest(
+            ProsesCheckout();
+        }
+
+        private void ProsesCheckout()
+        {
+            CheckoutRequest request = new CheckoutRequest(
                 NoJalan.Text, Jalan.Text, Kecamatan.Text, Kabupaten.Text, comboBox1.SelectedValue);
 
             CheckoutProsesResult result = _checkoutController.Proses(_idPengguna, _itemPilihan, request);
@@ -60,9 +57,9 @@ namespace Jejak_Kopi
                 return;
             }
 
-            MessageBox.Show(result.Message, "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(result.Message ?? "Checkout berhasil.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
             _formKeranjang?.LoadKeranjang();
-            this.Close();
+            Close();
         }
     }
 }

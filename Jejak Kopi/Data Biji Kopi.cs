@@ -1,45 +1,34 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Data_Biji_Kopi : Form
     {
-        private readonly string adminName;
-        private readonly DatabaseHelper dbHelper;
-        private FormUtamaAdmin _induk;
+        private readonly KopiController _kopiController;
+        private readonly FormUtamaAdmin _induk;
 
         public Data_Biji_Kopi(string adminName, FormUtamaAdmin induk)
         {
             InitializeComponent();
-            this.adminName = adminName;
             label2.Text = adminName;
             label4.Text = adminName;
-            //edit_btn.Click += button2_Click_1;
-            //btn_tambah.Click += button1_Click_1;
-
-            dbHelper = new DatabaseHelper();
-            LoadDataKopi();   // isi grid saat form dibuka
             _induk = induk;
+            _kopiController = new KopiController();
+            LoadDataKopi();
         }
 
-        // Mengisi DataGridView dengan data dari database
         private void LoadDataKopi()
         {
-            DataTable dt = dbHelper.GetDataKopi();
+            DataTable dt = _kopiController.GetDataKopi();
 
-            // Konfigurasi DataGridView
             data_kopi.DataSource = null;
             data_kopi.AutoGenerateColumns = false;
             data_kopi.Columns.Clear();
 
-            // Tambahkan kolom sesuai view
             DataGridViewTextBoxColumn colId = new DataGridViewTextBoxColumn();
             colId.DataPropertyName = "id_katalog";
             colId.HeaderText = "ID";
@@ -77,75 +66,64 @@ namespace Jejak_Kopi
             colDeskripsi.Width = 150;
             data_kopi.Columns.Add(colDeskripsi);
 
-            // Tampilkan data
             data_kopi.DataSource = dt;
-
-            // Atur properti readonly dan full row select
             data_kopi.ReadOnly = true;
             data_kopi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         }
 
-        // Event handler tombol Daftar Pelanggan (sudah ada)
-        private void Daftar_pelanggan_btn_Click(object sender, EventArgs e)
-        {
-            Daftar_Pelanggan daftar = new Daftar_Pelanggan(this.adminName, _induk);
-            daftar.Show();
-            this.Hide();
-        }
-
-        // Event lain jika diperlukan
-        private void data_kopi_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            // bisa dikosongkan atau diisi sesuai kebutuhan
-        }
-
         private void button1_Click_1(object sender, EventArgs e)
         {
-            Tambah_Kopi formTambah = new Tambah_Kopi();
-            formTambah.Show();
+            BukaFormTambahKopi();
+        }
 
-            // refresh data setelah form ditutup
+        private void BukaFormTambahKopi()
+        {
+            using (Tambah_Kopi formTambah = new Tambah_Kopi())
+            {
+                formTambah.ShowDialog();
+            }
+
             LoadDataKopi();
         }
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            if (data_kopi.SelectedRows.Count == 0)
+            BukaFormEditKopi();
+        }
+
+        private void BukaFormEditKopi()
+        {
+            KopiEditPrepResult result = _kopiController.SiapkanEditKopi(BuatKopiSelectionRequest());
+            if (!result.Success)
             {
-                MessageBox.Show("Pilih data kopi terlebih dahulu!");
+                MessageBox.Show(result.Message, "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int id = Convert.ToInt32(
-                data_kopi.SelectedRows[0].Cells[0].Value);
-
-            string nama =
-                data_kopi.SelectedRows[0].Cells[1].Value.ToString();
-
-            decimal stok =
-                Convert.ToDecimal(
-                data_kopi.SelectedRows[0].Cells[2].Value);
-
-            int harga =
-                Convert.ToInt32(
-                data_kopi.SelectedRows[0].Cells[3].Value);
-
-            string kategori =
-                data_kopi.SelectedRows[0].Cells[4].Value.ToString();
-
-            Kelola_stok formEdit =
-                new Kelola_stok(id, nama, stok, harga, kategori);
-
-            formEdit.ShowDialog();
+            using (Kelola_stok formEdit = new Kelola_stok(result.Id, result.Nama, result.Stok, result.Harga, result.Kategori))
+            {
+                formEdit.ShowDialog();
+            }
 
             LoadDataKopi();
         }
 
+        private KopiSelectionRequest BuatKopiSelectionRequest()
+        {
+            bool adaBarisTerpilih = data_kopi.SelectedRows.Count > 0;
+            DataGridViewRow? row = adaBarisTerpilih ? data_kopi.SelectedRows[0] : null;
+
+            return new KopiSelectionRequest(
+                adaBarisTerpilih,
+                row?.Cells[0].Value,
+                row?.Cells[1].Value,
+                row?.Cells[2].Value,
+                row?.Cells[3].Value,
+                row?.Cells[4].Value);
+        }
+
         private void Dashboard_btn_Click(object sender, EventArgs e)
         {
-            //Form3 mainDashboard = new Form3(this.adminName);
-            //mainDashboard.Show();
-            //this.Hide();
             _induk.BukaPanel(_induk.FormAdmin);
         }
 

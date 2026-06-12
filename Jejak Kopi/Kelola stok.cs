@@ -1,29 +1,24 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Kelola_stok : Form
     {
-        private DatabaseHelper db = new DatabaseHelper();
-        private int idKatalog;
+        private readonly KopiController _kopiController;
+        private int _idKatalog;
 
         public Kelola_stok()
         {
             InitializeComponent();
+            _kopiController = new KopiController();
         }
 
-        // Call this constructor when opening the form to edit an existing item
-        public Kelola_stok(int id, string nama, decimal stokValue, int hargaValue, string kategoriValue)
+        public Kelola_stok(int id, string nama, decimal stokValue, int hargaValue, string kategoriValue) : this()
         {
-            InitializeComponent();
-            idKatalog = id;
+            _idKatalog = id;
             nama_kopi.Text = nama;
             stok.Text = stokValue.ToString();
             harga.Text = hargaValue.ToString();
@@ -32,39 +27,43 @@ namespace Jejak_Kopi
 
         private void edit_btn_Click_1(object sender, EventArgs e)
         {
-            bool result = db.EditKopi(
-                    idKatalog,
-                    nama_kopi.Text,
-                    decimal.Parse(stok.Text),
-                    int.Parse(harga.Text),
-                    kategori.Text);
-            if (result)
-            {
-                MessageBox.Show("Data berhasil diupdate");
-                Close();
-            }
+            UpdateKopi();
+        }
+
+        private void UpdateKopi()
+        {
+            KopiRequest request = new KopiRequest(nama_kopi.Text, stok.Text, harga.Text, kategori.Text);
+            KopiOperationResult result = _kopiController.EditKopi(_idKatalog, request);
+            TampilkanHasil(result);
         }
 
         private void hapus_btn_Click(object sender, EventArgs e)
         {
+            HapusKopi();
+        }
+
+        private void HapusKopi()
+        {
             DialogResult konfirmasi = MessageBox.Show(
-        "Yakin ingin menghapus data kopi ini?",
-        "Konfirmasi Hapus",
-        MessageBoxButtons.YesNo,
-        MessageBoxIcon.Question);
+                "Yakin ingin menghapus data kopi ini?",
+                "Konfirmasi Hapus",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
-            if (konfirmasi == DialogResult.Yes)
-            {
-                bool result = db.HapusKopi(idKatalog);
+            if (konfirmasi != DialogResult.Yes)
+                return;
 
-                if (result)
-                {
-                    MessageBox.Show("Data berhasil dihapus");
-                    Close();
-                }
-            }
+            KopiOperationResult result = _kopiController.HapusKopi(_idKatalog);
+            TampilkanHasil(result);
+        }
+
+        private void TampilkanHasil(KopiOperationResult result)
+        {
+            MessageBoxIcon icon = result.Success ? MessageBoxIcon.Information : MessageBoxIcon.Warning;
+            MessageBox.Show(result.Message, "Data Kopi", MessageBoxButtons.OK, icon);
+
+            if (result.Success)
+                Close();
         }
     }
 }
-
-

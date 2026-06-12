@@ -1,15 +1,9 @@
-using System;
-
-namespace Jejak_Kopi.Controllers
+namespace Jejak_Kopi.Models
 {
-    // =========================================================
-    //  ENCAPSULATION: LoginRequest menyimpan input dari View dan
-    //  memvalidasi dirinya sendiri sebelum diproses Controller.
-    // =========================================================
     public class LoginRequest
     {
-        private string _username;
-        private string _password;
+        private string _username = string.Empty;
+        private string _password = string.Empty;
 
         public string Username
         {
@@ -29,10 +23,7 @@ namespace Jejak_Kopi.Controllers
             Password = password;
         }
 
-        /// <summary>
-        /// Validasi input. Mengembalikan pesan error, atau null jika valid.
-        /// </summary>
-        public string Validate()
+        public string? Validate()
         {
             if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
                 return "Username dan password harus diisi.";

@@ -1,18 +1,12 @@
-using System;
-
-namespace Jejak_Kopi.Controllers
+namespace Jejak_Kopi.Models
 {
-    // =========================================================
-    //  ENCAPSULATION: RegisterRequest menyimpan & memvalidasi
-    //  seluruh input form registrasi sebelum diteruskan ke Model.
-    // =========================================================
     public class RegisterRequest
     {
-        private string _nama;
-        private string _username;
-        private string _password;
-        private string _noTelepon;
-        private string _email;
+        private string _nama = string.Empty;
+        private string _username = string.Empty;
+        private string _password = string.Empty;
+        private string _noTelepon = string.Empty;
+        private string _email = string.Empty;
 
         public string Nama
         {
@@ -45,20 +39,16 @@ namespace Jejak_Kopi.Controllers
         }
 
         public RegisterRequest(string nama, string username, string password,
-                                string noTelepon, string email)
+                               string noTelepon, string email)
         {
-            Nama      = nama;
-            Username  = username;
-            Password  = password;
+            Nama = nama;
+            Username = username;
+            Password = password;
             NoTelepon = noTelepon;
-            Email     = email;
+            Email = email;
         }
 
-        /// <summary>
-        /// Validasi seluruh field. Mengembalikan nama field pertama yang
-        /// gagal validasi beserta pesan, atau null jika semua valid.
-        /// </summary>
-        public (string Field, string Message) Validate()
+        public (string? Field, string? Message) Validate()
         {
             if (string.IsNullOrWhiteSpace(Nama))
                 return ("Nama", "Nama lengkap harus diisi!");
@@ -77,7 +67,5 @@ namespace Jejak_Kopi.Controllers
 
             return (null, null);
         }
-
-        public bool IsValid() => Validate().Field == null;
     }
 }

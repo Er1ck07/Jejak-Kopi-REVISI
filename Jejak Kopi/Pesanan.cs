@@ -1,64 +1,61 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Reflection.Emit;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Pesanan : Form
     {
-        private string _adminName;
-        private FormUtamaAdmin _induk;
-        private DatabaseHelper db = new DatabaseHelper();
+        private readonly FormUtamaAdmin _induk;
+        private readonly PesananController _pesananController;
+
         public Pesanan(string adminName, FormUtamaAdmin induk)
         {
             InitializeComponent();
-            LoadPesanan();
             label4.Text = adminName;
-            this._adminName = adminName;
-            this._induk = induk;
+            _induk = induk;
+            _pesananController = new PesananController();
+            LoadPesanan();
         }
 
         private void LoadPesanan()
         {
-            dataGridView1.DataSource = db.GetPesanan();
-
+            dataGridView1.DataSource = _pesananController.GetPesanan();
             dataGridView1.ReadOnly = true;
-            dataGridView1.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
-        }
-
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count == 0)
+            BukaFormStatusPesanan();
+        }
+
+        private void BukaFormStatusPesanan()
+        {
+            StatusPesananPrepResult result = _pesananController.SiapkanUbahStatus(BuatPesananSelectionRequest());
+            if (!result.Success)
             {
-                MessageBox.Show(
-                    "Pilih pesanan terlebih dahulu!");
+                MessageBox.Show(result.Message, "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int idPesanan =
-                Convert.ToInt32(
-                dataGridView1.SelectedRows[0]
-                .Cells["id_pesanan"].Value);
-
-            Status_pesanan form =
-                new Status_pesanan(idPesanan);
-
-            form.ShowDialog();
+            using (Status_pesanan form = new Status_pesanan(result.IdPesanan))
+            {
+                form.ShowDialog();
+            }
 
             LoadPesanan();
+        }
+
+        private PesananSelectionRequest BuatPesananSelectionRequest()
+        {
+            bool adaBarisTerpilih = dataGridView1.SelectedRows.Count > 0;
+            object? idPesanan = adaBarisTerpilih
+                ? dataGridView1.SelectedRows[0].Cells["id_pesanan"].Value
+                : null;
+
+            return new PesananSelectionRequest(adaBarisTerpilih, idPesanan);
         }
 
         private void Dashboard_btn_Click(object sender, EventArgs e)
@@ -87,4 +84,3 @@ namespace Jejak_Kopi
         }
     }
 }
-

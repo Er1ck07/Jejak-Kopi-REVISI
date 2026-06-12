@@ -1,63 +1,41 @@
-﻿using Jejak_Kopi.Database;
-using Npgsql;
+﻿using Jejak_Kopi.Controllers;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
     public partial class Form3 : Form
     {
-        private FormUtamaAdmin _induk;
-        private readonly DatabaseHelper dbHelper;
-        public string adminName;
+        private readonly FormUtamaAdmin _induk;
+        private readonly AdminDashboardController _dashboardController;
+
         public Form3(string adminName, FormUtamaAdmin induk)
         {
             InitializeComponent();
             label2.Text = adminName;
             label4.Text = adminName;
-
-            dbHelper = new DatabaseHelper();
-            LoadStat();
-            this.adminName = adminName;
             _induk = induk;
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label1_Click_1(object sender, EventArgs e)
-        {
-
+            _dashboardController = new AdminDashboardController();
+            LoadStat();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            //Daftar_Pelanggan daftar = new Daftar_Pelanggan(adminName);
-            //daftar.Show();
-            //this.Hide();
             _induk.BukaPanel(_induk.FormDaftarPelanggan);
-
         }
 
         private void LoadStat()
         {
             try
             {
-
-                DataTable dt = dbHelper.GetStat(); // simplified 'new' expression
+                DataTable dt = _dashboardController.GetStatistikKopi();
 
                 dataGridView1.DataSource = null;
                 dataGridView1.AutoGenerateColumns = false;
                 dataGridView1.Columns.Clear();
 
-                DataGridViewTextBoxColumn colId = new(); // simplified 'new' expressions
+                DataGridViewTextBoxColumn colId = new();
                 colId.DataPropertyName = "nama_menu";
                 colId.HeaderText = "Nama";
                 colId.Width = 140;
@@ -84,7 +62,6 @@ namespace Jejak_Kopi
                 dataGridView1.DataSource = dt;
                 dataGridView1.ReadOnly = true;
                 dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-
             }
             catch (Exception ex)
             {
@@ -92,37 +69,18 @@ namespace Jejak_Kopi
             }
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void Form3_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void Logout_btn_Click1(object sender, EventArgs e)
         {
-            //Form1 login = new Form1();
-            //login.Show();
-            //this.Close();
             Application.Restart();
         }
 
         private void Data_btn_Click(object sender, EventArgs e)
         {
-            //Data_Biji_Kopi kopi = new Data_Biji_Kopi(adminName,_induk);
-            //kopi.Show();
-            //this.Hide();
             _induk.BukaPanel(_induk.FormDataBiji);
         }
 
         private void Pesanan_btn_Click(object sender, EventArgs e)
         {
-            //Pesanan pesanan = new Pesanan();
-            //pesanan.Show();
-            //this.Hide();
             _induk.BukaPanel(_induk.FormPesanan);
         }
 

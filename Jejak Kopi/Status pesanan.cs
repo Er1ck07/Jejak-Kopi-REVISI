@@ -1,54 +1,43 @@
-﻿using Jejak_Kopi.Database;
+﻿using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Jejak_Kopi
 {
     public partial class Status_pesanan : Form
     {
-        private DatabaseHelper db = new DatabaseHelper();
-        private int idPesanan;
+        private readonly PesananController _pesananController;
+        private readonly int _idPesanan;
+
         public Status_pesanan(int id)
         {
             InitializeComponent();
-            idPesanan = id;
-
-            comboBox2.Items.Add("diproses");
-            comboBox2.Items.Add("dikirim");
-            comboBox2.Items.Add("selesai");
-            comboBox2.Items.Add("dibatalkan");
+            _idPesanan = id;
+            _pesananController = new PesananController();
+            MuatStatusOptions();
         }
 
-        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        private void MuatStatusOptions()
         {
-
+            comboBox2.DataSource = _pesananController.GetStatusOptions();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (comboBox2.SelectedItem == null)
-            {
-                MessageBox.Show("Pilih status terlebih dahulu!");
-                return;
-            }
+            SimpanStatusPesanan();
+        }
 
-            bool result = db.UbahStatusPesanan(
-                idPesanan,
-                comboBox2.SelectedItem.ToString());
+        private void SimpanStatusPesanan()
+        {
+            StatusPesananRequest request = new StatusPesananRequest(_idPesanan, comboBox2.SelectedItem);
+            PesananActionResult result = _pesananController.UbahStatusPesanan(request);
 
-            if (result)
-            {
-                MessageBox.Show(
-                    "Status berhasil diubah");
+            MessageBoxIcon icon = result.Success ? MessageBoxIcon.Information : MessageBoxIcon.Warning;
+            MessageBox.Show(result.Message, "Status Pesanan", MessageBoxButtons.OK, icon);
 
-                this.Close();
-            }
+            if (result.Success)
+                Close();
         }
     }
 }

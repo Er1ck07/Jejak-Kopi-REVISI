@@ -1,4 +1,5 @@
 using Jejak_Kopi.Database;
+using Jejak_Kopi.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -31,7 +32,7 @@ namespace Jejak_Kopi.Controllers
         /// </summary>
         public CheckoutProsesResult Proses(int idPengguna, List<int> itemPilihan, CheckoutRequest request)
         {
-            string validationError = request.Validate();
+            string? validationError = request.Validate();
             if (validationError != null)
                 return CheckoutProsesResult.Fail(validationError);
 
@@ -43,8 +44,7 @@ namespace Jejak_Kopi.Controllers
                 if (!alamatTersimpan)
                     return CheckoutProsesResult.Fail(null); // pesan sudah ditampilkan oleh DatabaseHelper
 
-                int idMetodePembayaran = Convert.ToInt32(request.MetodePembayaranTerpilih);
-                bool suksesCheckout = _db.ProsesCheckoutPilihan(idPengguna, idMetodePembayaran, itemPilihan);
+                bool suksesCheckout = _db.ProsesCheckoutPilihan(idPengguna, request.IdMetodePembayaran, itemPilihan);
 
                 return suksesCheckout
                     ? CheckoutProsesResult.Ok("Checkout Berhasil! Alamat disimpan dan pesanan Anda sedang diproses.")
@@ -64,15 +64,15 @@ namespace Jejak_Kopi.Controllers
     public class CheckoutProsesResult
     {
         public bool Success { get; }
-        public string Message { get; }
+        public string? Message { get; }
 
-        private CheckoutProsesResult(bool success, string message)
+        private CheckoutProsesResult(bool success, string? message)
         {
             Success = success;
             Message = message;
         }
 
         public static CheckoutProsesResult Ok(string message) => new CheckoutProsesResult(true, message);
-        public static CheckoutProsesResult Fail(string message) => new CheckoutProsesResult(false, message);
+        public static CheckoutProsesResult Fail(string? message) => new CheckoutProsesResult(false, message);
     }
 }

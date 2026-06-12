@@ -1,13 +1,9 @@
 using Jejak_Kopi.Controllers;
 using Jejak_Kopi.Models;
+using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
-    // =========================================================
-    //  VIEW LAYER (MVC)
-    //  Form1 (Form Login) HANYA menangani tampilan dan event UI.
-    //  Semua logika validasi & proses login ditangani AuthController.
-    // =========================================================
     public partial class Form1 : Form
     {
         private readonly AuthController _authController;
@@ -15,7 +11,7 @@ namespace Jejak_Kopi
         public Form1()
         {
             InitializeComponent();
-            this.AcceptButton = Login1;
+            AcceptButton = Login1;
             _authController = new AuthController();
         }
 
@@ -33,23 +29,28 @@ namespace Jejak_Kopi
                 SelectNextControl((Control)sender, false, true, true, true);
         }
 
-        private void Login1_Click(object sender, EventArgs e)
+        private void Login1_Click(object sender, System.EventArgs e)
         {
-            var request = new LoginRequest(Username.Text, Password.Text);
+            Login();
+        }
+
+        private void Login()
+        {
+            LoginRequest request = new LoginRequest(Username.Text, Password.Text);
             LoginResult result = _authController.Login(request);
 
-            if (!result.Success)
+            if (!result.Success || result.User == null)
             {
-                MessageBox.Show(result.ErrorMessage, "Login gagal");
+                MessageBox.Show(result.ErrorMessage ?? "Login gagal.", "Login gagal");
                 return;
             }
 
+            UserBase currentUser = result.User;
             MessageBox.Show(
-                $"Berhasil masuk sebagai {result.User.GetRole()}!\n{result.User.GetDashboardTitle()}",
-                "Login Sukses"
-            );
+                $"Berhasil masuk sebagai {currentUser.GetRole()}!\n{currentUser.GetDashboardTitle()}",
+                "Login Sukses");
 
-            NavigateToDashboard(result.User);
+            NavigateToDashboard(currentUser);
         }
 
         private void NavigateToDashboard(UserBase currentUser)
@@ -59,13 +60,13 @@ namespace Jejak_Kopi
                 case "Admin":
                     FormUtamaAdmin formAdmin = new FormUtamaAdmin(currentUser.Username);
                     formAdmin.Show();
-                    this.Hide();
+                    Hide();
                     break;
 
                 case "Pelanggan":
                     FormUtama formUser = new FormUtama(currentUser.Username);
                     formUser.Show();
-                    this.Hide();
+                    Hide();
                     break;
 
                 default:
@@ -74,11 +75,16 @@ namespace Jejak_Kopi
             }
         }
 
-        private void Register1_Click(object sender, EventArgs e)
+        private void Register1_Click(object sender, System.EventArgs e)
+        {
+            BukaFormRegister();
+        }
+
+        private void BukaFormRegister()
         {
             using (Form2 regist = new Form2())
             {
-                this.Hide();
+                Hide();
                 regist.ShowDialog();
             }
         }

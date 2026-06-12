@@ -1,14 +1,10 @@
 using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
-    // =========================================================
-    //  VIEW LAYER (MVC)
-    //  Form2 (Form Register) HANYA menangani tampilan dan event UI.
-    //  Semua validasi & proses registrasi ditangani AuthController.
-    // =========================================================
     public partial class Form2 : Form
     {
         private readonly AuthController _authController;
@@ -22,21 +18,15 @@ namespace Jejak_Kopi
         private void _PreviewKeyDown(object sender, PreviewKeyDownEventArgs e)
         {
             if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
-            {
                 e.IsInputKey = true;
-            }
         }
 
         private void Pindah(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Down)
-            {
                 SelectNextControl((Control)sender, true, true, true, true);
-            }
             if (e.KeyCode == Keys.Up)
-            {
                 SelectNextControl((Control)sender, false, true, true, true);
-            }
         }
 
         private void Kembali1_Click(object sender, EventArgs e)
@@ -46,13 +36,17 @@ namespace Jejak_Kopi
 
         private void Register2_Click_1(object sender, EventArgs e)
         {
-            var request = new RegisterRequest(
+            Register();
+        }
+
+        private void Register()
+        {
+            RegisterRequest request = new RegisterRequest(
                 Nama.Text,
                 Username.Text,
                 Password.Text,
                 No_Telp.Text,
-                Email.Text
-            );
+                Email.Text);
 
             RegisterResult result = _authController.Register(request);
 
@@ -69,23 +63,19 @@ namespace Jejak_Kopi
 
             Form1 login = new Form1();
             login.Show();
-            this.Hide();
+            Hide();
         }
 
-        /// <summary>
-        /// Memindahkan fokus ke kontrol input sesuai nama field yang
-        /// dikembalikan oleh AuthController. Hanya logika UI murni.
-        /// </summary>
-        private void FocusFailedField(string fieldName)
+        private void FocusFailedField(string? fieldName)
         {
-            Control target = fieldName switch
+            Control? target = fieldName switch
             {
-                "Nama"      => Nama,
-                "Username"  => Username,
-                "Password"  => Password,
+                "Nama" => Nama,
+                "Username" => Username,
+                "Password" => Password,
                 "NoTelepon" => No_Telp,
-                "Email"     => Email,
-                _           => null
+                "Email" => Email,
+                _ => null
             };
 
             if (target == null) return;

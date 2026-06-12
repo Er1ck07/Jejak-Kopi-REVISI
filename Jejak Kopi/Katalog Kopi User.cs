@@ -1,15 +1,11 @@
 using Jejak_Kopi.Controllers;
+using Jejak_Kopi.Models;
 using System;
 using System.Data;
 using System.Windows.Forms;
 
 namespace Jejak_Kopi
 {
-    // =========================================================
-    //  VIEW LAYER (MVC)
-    //  Katalog_Kopi_User HANYA menangani tampilan dan event UI.
-    //  Semua logika diproses oleh KatalogController.
-    // =========================================================
     public partial class Katalog_Kopi_User : Form
     {
         private readonly string inusern;
@@ -27,10 +23,6 @@ namespace Jejak_Kopi
             MuatKatalog();
         }
 
-        /// <summary>
-        /// Memuat data katalog ke dalam grid. Murni urusan tampilan —
-        /// data sudah disiapkan oleh KatalogController.
-        /// </summary>
         private void MuatKatalog()
         {
             try
@@ -94,18 +86,12 @@ namespace Jejak_Kopi
 
         private void tambah_btn_Click(object sender, EventArgs e)
         {
-            bool adaBarisTerpilih = dataGridView1.SelectedRows.Count > 0;
+            TambahKopiKeKeranjang();
+        }
 
-            int idKatalog = 0;
-            int hargaMenu = 0;
-            if (adaBarisTerpilih)
-            {
-                idKatalog = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id_katalog"].Value);
-                hargaMenu = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["harga_menu"].Value);
-            }
-
-            var request = new TambahKeranjangRequest(adaBarisTerpilih, idKatalog, hargaMenu, textBox1.Text);
-            TambahKeranjangResult result = _katalogController.TambahKeKeranjang(inusern, request);
+        private void TambahKopiKeKeranjang()
+        {
+            TambahKeranjangResult result = _katalogController.TambahKeKeranjang(inusern, BuatTambahKeranjangRequest());
 
             if (!result.Success)
             {
@@ -115,6 +101,18 @@ namespace Jejak_Kopi
 
             MessageBox.Show(result.Message, "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
             _induk.FormKeranjang.LoadKeranjang();
+        }
+
+        private TambahKeranjangRequest BuatTambahKeranjangRequest()
+        {
+            bool adaBarisTerpilih = dataGridView1.SelectedRows.Count > 0;
+            DataGridViewRow? row = adaBarisTerpilih ? dataGridView1.SelectedRows[0] : null;
+
+            return new TambahKeranjangRequest(
+                adaBarisTerpilih,
+                row?.Cells["id_katalog"].Value,
+                row?.Cells["harga_menu"].Value,
+                textBox1.Text);
         }
 
         private void Riwayat_btn_Click(object sender, EventArgs e)

@@ -1,17 +1,14 @@
 using System;
 
-namespace Jejak_Kopi.Controllers
+namespace Jejak_Kopi.Models
 {
-    // =========================================================
-    //  ENCAPSULATION: CheckoutRequest menyimpan & memvalidasi
-    //  input alamat pengiriman dan metode pembayaran.
-    // =========================================================
     public class CheckoutRequest
     {
-        private string _noJalan;
-        private string _jalan;
-        private string _kecamatan;
-        private string _kabupaten;
+        private readonly object? _metodePembayaranTerpilih;
+        private string _noJalan = string.Empty;
+        private string _jalan = string.Empty;
+        private string _kecamatan = string.Empty;
+        private string _kabupaten = string.Empty;
 
         public string NoJalan
         {
@@ -37,30 +34,34 @@ namespace Jejak_Kopi.Controllers
             private set => _kabupaten = value?.Trim() ?? string.Empty;
         }
 
-        public object MetodePembayaranTerpilih { get; }
+        public int IdMetodePembayaran { get; private set; }
 
         public CheckoutRequest(string noJalan, string jalan, string kecamatan,
-                                string kabupaten, object metodePembayaranTerpilih)
+                               string kabupaten, object? metodePembayaranTerpilih)
         {
             NoJalan = noJalan;
             Jalan = jalan;
             Kecamatan = kecamatan;
             Kabupaten = kabupaten;
-            MetodePembayaranTerpilih = metodePembayaranTerpilih;
+            _metodePembayaranTerpilih = metodePembayaranTerpilih;
         }
 
-        /// <summary>
-        /// Validasi seluruh input. Mengembalikan pesan error, atau null jika valid.
-        /// </summary>
-        public string Validate()
+        public string? Validate()
         {
-            if (string.IsNullOrEmpty(Jalan) || string.IsNullOrEmpty(Kecamatan) || string.IsNullOrEmpty(Kabupaten))
+            if (string.IsNullOrEmpty(NoJalan) || string.IsNullOrEmpty(Jalan) ||
+                string.IsNullOrEmpty(Kecamatan) || string.IsNullOrEmpty(Kabupaten))
                 return "Semua kolom alamat (No, Jalan, Kecamatan, Kabupaten) wajib diisi untuk tujuan pengiriman!";
 
-            if (MetodePembayaranTerpilih == null)
+            try
+            {
+                IdMetodePembayaran = Convert.ToInt32(_metodePembayaranTerpilih);
+            }
+            catch
+            {
                 return "Silakan pilih metode pembayaran terlebih dahulu!";
+            }
 
-            return null;
+            return IdMetodePembayaran > 0 ? null : "Silakan pilih metode pembayaran terlebih dahulu!";
         }
     }
 }

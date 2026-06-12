@@ -11,7 +11,7 @@ namespace Jejak_Kopi.Database
     public class DatabaseHelper
     {
         private int cpuCount = Environment.ProcessorCount;
-        private string connString ;
+        private string connString;
 
         public DatabaseHelper()
         {
@@ -128,11 +128,11 @@ namespace Jejak_Kopi.Database
             using var conn = GetConnection();
             conn.Open();
 
-            string query = @"UPDATE pengguna 
-                             SET nama_lengkap = @nama_lengkap, 
-                                 password = @password, 
-                                 no_telepon = @no_telepon, 
-                                 email = @email 
+            string query = @"UPDATE pengguna
+                             SET nama_lengkap = @nama_lengkap,
+                                 password = @password,
+                                 no_telepon = @no_telepon,
+                                 email = @email
                              WHERE id = @id";
 
             using var cmd = new NpgsqlCommand(query, conn);
@@ -209,6 +209,21 @@ namespace Jejak_Kopi.Database
             return null;
         }
 
+        public DataTable GetDaftarPelanggan()
+        {
+            DataTable dt = new DataTable();
+            using (var conn = GetConnection())
+            {
+                conn.Open();
+                string query = "SELECT * FROM daftar_pelanggan";
+                using (var da = new NpgsqlDataAdapter(query, conn))
+                {
+                    da.Fill(dt);
+                }
+            }
+            return dt;
+        }
+
         public DataTable GetDataKopi()
         {
             DataTable dt = new DataTable();
@@ -224,7 +239,7 @@ namespace Jejak_Kopi.Database
             return dt;
         }
 
-        public bool SimpanAlamat(int idPengguna,string nojalan, string jalan, string kecamatan, string kabupaten)
+        public bool SimpanAlamat(int idPengguna, string nojalan, string jalan, string kecamatan, string kabupaten)
         {
             try
             {
@@ -263,17 +278,17 @@ namespace Jejak_Kopi.Database
         //                cmd.Parameters.AddWithValue("qty", qty);
         //                cmd.Parameters.AddWithValue("harga", hargaSatuan);
 
-            //                cmd.ExecuteNonQuery();
-            //                return true;
-            //            }
-            //        }
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        MessageBox.Show("Gagal menambahkan ke keranjang: " + ex.Message, "Database Error");
-            //        return false;
-            //    }
-            //}
+        //                cmd.ExecuteNonQuery();
+        //                return true;
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("Gagal menambahkan ke keranjang: " + ex.Message, "Database Error");
+        //        return false;
+        //    }
+        //}
 
         public DataTable GetKeranjangByUsername(string username)
         {
@@ -431,7 +446,7 @@ namespace Jejak_Kopi.Database
         public DataTable GetRiwayatUser(int idUser)
         {
             DataTable dt = new DataTable();
-            using(var conn = GetConnection())
+            using (var conn = GetConnection())
             {
                 conn.Open();
                 string query = "Select tanggal_pesanan, status_pesanan, tanggal_pengiriman from pesanan where id_pengguna = @idUser";

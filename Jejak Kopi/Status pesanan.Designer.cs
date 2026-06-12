@@ -32,9 +32,9 @@
             comboBox2 = new ComboBox();
             button1 = new Button();
             SuspendLayout();
-            // 
+            //
             // label3
-            // 
+            //
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.Location = new Point(107, 25);
@@ -42,18 +42,18 @@
             label3.Size = new Size(200, 34);
             label3.TabIndex = 12;
             label3.Text = "Status Pesanan:";
-            // 
+            //
             // comboBox2
-            // 
+            //
             comboBox2.FormattingEnabled = true;
             comboBox2.Location = new Point(129, 93);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(151, 28);
             comboBox2.TabIndex = 14;
-            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
-            // 
+
+            //
             // button1
-            // 
+            //
             button1.BackColor = Color.Peru;
             button1.BackgroundImageLayout = ImageLayout.Stretch;
             button1.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -65,9 +65,9 @@
             button1.Text = "Simpan";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
-            // 
+            //
             // Status_pesanan
-            // 
+            //
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Bisque;
